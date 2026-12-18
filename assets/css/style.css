@@ -2355,6 +2355,94 @@ section {
   }
 }
 
+/*--------------------------------------------------------------
+# Floating WhatsApp Button
+--------------------------------------------------------------*/
+.floating-wa {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 50px;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+}
+
+.floating-wa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(16, 185, 129, 0.65);
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.floating-wa i {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.floating-wa span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0;
+  transition: max-width 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
+}
+
+.floating-wa:hover,
+.floating-wa:focus-visible {
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(16, 185, 129, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+  padding-right: 17px;
+}
+
+.floating-wa:hover span,
+.floating-wa:focus-visible span {
+  max-width: 140px;
+  margin-left: 2px;
+  opacity: 1;
+}
+
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .floating-wa {
+    right: 14px;
+    bottom: 72px;
+    padding: 11px;
+  }
+  .floating-wa i {
+    font-size: 24px;
+  }
+  .floating-wa span {
+    display: none;
+  }
+  .floating-wa:hover,
+  .floating-wa:focus-visible {
+    padding-right: 11px;
+  }
+}
+
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
